@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+.metal-bg {
+  background-image: theme('backgroundImage.steel');
+  background-blend-mode: overlay;
+}
+.metal-panel {
+  background-image: theme('backgroundImage.steelPanel');
+}
+.gold-text {
+  background-image: theme('backgroundImage.gold');
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -150%;
+  width: 200%;
+  height: 300%;
+  background-image: theme('backgroundImage.steelShine');
+  transform: rotate(20deg);
+  opacity: 0;
+  transition: opacity .6s;
+}
+.shine:hover::after {
+  opacity: 1;
+  animation: sweep 1.2s ease-out;
+}
+@keyframes sweep {
+  from { transform: translateX(-60%) rotate(20deg); }
+  to { transform: translateX(60%) rotate(20deg); }
+}
+.section {
+  @apply relative px-6 py-20 md:py-28;
+}
+.card {
+  @apply metal-panel rounded-2xl p-6 shadow-metal backdrop-blur-sm border border-gray-700/50;
+}
+.nav-link {
+  @apply px-3 py-2 rounded-lg hover:bg-white/5 transition;
+}
